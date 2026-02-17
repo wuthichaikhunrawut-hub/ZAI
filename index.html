@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital | Data-Driven Growth Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #001F3F;
+            --bg-secondary: #002952;
+            --bg-card: #003366;
+            --fg-primary: #FFFFFF;
+            --fg-secondary: #B8D4E8;
+            --fg-muted: #7A9BB8;
+            --accent-orange: #FF851B;
+            --accent-orange-glow: rgba(255, 133, 27, 0.4);
+            --accent-blue: #00D4FF;
+            --accent-blue-glow: rgba(0, 212, 255, 0.3);
+            --accent-lime: #ADFF2F;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .headline {
+            font-family: 'Bungee', cursive;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Circuit Background Pattern */
+        .circuit-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(0, 51, 102, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .glass-card {
+            background: rgba(0, 51, 102, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(0, 51, 102, 0.6);
+            border-color: var(--accent-orange);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 133, 27, 0.15);
+        }
+
+        /* Orange Glow Button */
+        .btn-glow {
+            background: var(--accent-orange);
+            color: var(--bg-primary);
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-orange-glow);
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-orange-glow);
+        }
+
+        /* Blue Glow Button */
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 20px var(--accent-blue-glow);
+        }
+
+        /* Stat Counter */
+        .stat-number {
+            background: linear-gradient(135deg, var(--fg-primary) 0%, var(--accent-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Timeline */
+        .timeline-step {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-orange), transparent);
+            opacity: 0.3;
+        }
+
+        .timeline-step:last-child::after {
+            display: none;
+        }
+
+        .timeline-step.active .step-circle {
+            background: var(--accent-orange);
+            box-shadow: 0 0 30px var(--accent-orange-glow);
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border: 1px solid var(--border-subtle);
+            background: rgba(0, 51, 102, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 133, 27, 0.3);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-orange);
+            background: rgba(255, 133, 27, 0.05);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 250px;
+        }
+
+        /* Testimonial Carousel */
+        .carousel-container {
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 768px) {
+            .carousel-slide {
+                min-width: 50%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .carousel-slide {
+                min-width: 33.333%;
+            }
+        }
+
+        /* Problem Card */
+        .problem-card {
+            background: linear-gradient(145deg, rgba(0, 51, 102, 0.5), rgba(0, 31, 63, 0.8));
+            border: 1px solid rgba(255, 133, 27, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .problem-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(255, 133, 27, 0.1);
+        }
+
+        .problem-card:hover .problem-icon {
+            color: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        .problem-icon {
+            color: var(--fg-muted);
+            transition: all 0.3s ease;
+        }
+
+        /* Sticky Footer */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sticky-footer.visible {
+            transform: translateY(0);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* Neon Text */
+        .neon-orange {
+            text-shadow: 0 0 10px var(--accent-orange-glow), 0 0 20px var(--accent-orange-glow);
+        }
+
+        /* Service Icon Glow */
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover .service-icon {
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Focus States */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Dot Pattern */
+        .dot-pattern {
+            background-image: radial-gradient(circle, rgba(0, 212, 255, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+
+<body class="dot-pattern">
+    <!-- Circuit Background SVG -->
+    <svg class="circuit-bg" id="circuitBg">
+        <defs>
+            <pattern id="circuit" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+                <path d="M20 0v40h40v20h-20v20H0" fill="none" stroke="rgba(0, 212, 255, 0.3)" stroke-width="0.5" />
+                <path d="M100 0v60h60v40h-40v60h80" fill="none" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5" />
+                <circle cx="20" cy="40" r="3" fill="rgba(255, 133, 27, 0.4)" />
+                <circle cx="60" cy="80" r="2" fill="rgba(0, 212, 255, 0.5)" />
+                <circle cx="100" cy="60" r="3" fill="rgba(255, 133, 27, 0.3)" />
+                <circle cx="160" cy="100" r="2" fill="rgba(0, 212, 255, 0.4)" />
+                <path d="M0 100h60v40h40v60" fill="none" stroke="rgba(0, 212, 255, 0.2)" stroke-width="0.5" />
+                <circle cx="60" cy="140" r="2" fill="rgba(0, 212, 255, 0.4)" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#circuit)" />
+    </svg>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="url(#navGrad)" stroke-width="2"
+                        fill="none" />
+                    <polygon points="18,8 26,13 26,23 18,28 10,23 10,13" fill="url(#navGrad)" />
+                    <defs>
+                        <linearGradient id="navGrad" x1="2" y1="2" x2="34" y2="34">
+                            <stop stop-color="#00D4FF" />
+                            <stop offset="1" stop-color="#FF851B" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="headline text-lg">Nexus</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#problems"
+                    class="nav-link text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors">Problems</a>
+                <a href="#process"
+                    class="nav-link text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors">Process</a>
+                <a href="#services"
+                    class="nav-link text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors">Services</a>
+                <a href="#testimonials"
+                    class="nav-link text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors">Results</a>
+                <button class="btn-glow px-5 py-2.5 rounded-lg text-sm">Get Started</button>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-[var(--fg-primary)] p-2" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-20 relative">
+        <div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+            <div class="max-w-4xl">
+                <!-- Badge -->
+                <div class="reveal inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8">
+                    <span class="w-2 h-2 bg-[var(--accent-orange)] rounded-full animate-pulse"></span>
+                    <span class="text-sm text-[var(--fg-secondary)]">The Future of Marketing is Here</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="reveal reveal-delay-1 headline text-4xl md:text-6xl lg:text-7xl leading-none mb-6">
+                    Legacy Marketing
+                    <span class="block text-[var(--accent-orange)] neon-orange">is Dead.</span>
+                </h1>
+
+                <!-- Sub-headline -->
+                <p
+                    class="reveal reveal-delay-2 text-xl md:text-2xl text-[var(--fg-secondary)] max-w-2xl mb-8 leading-relaxed">
+                    Data-Driven Growth is the Future. We turn your marketing into a predictable revenue engine with
+                    AI-powered strategies.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="reveal reveal-delay-3 flex flex-wrap gap-4 mb-12">
+                    <button class="btn-glow px-8 py-4 rounded-xl text-lg">
+                        Book Free Consultation
+                    </button>
+                    <button class="btn-outline px-8 py-4 rounded-xl text-lg flex items-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        See How It Works
+                    </button>
+                </div>
+
+                <!-- Trust Bar -->
+                <div
+                    class="reveal reveal-delay-4 flex flex-wrap items-center gap-6 pt-8 border-t border-[var(--border-subtle)]">
+                    <span class="text-sm text-[var(--fg-muted)]">Trusted by innovators:</span>
+                    <div class="flex flex-wrap gap-8 opacity-60">
+                        <span class="headline text-sm tracking-wider">STRIPE</span>
+                        <span class="headline text-sm tracking-wider">NOTION</span>
+                        <span class="headline text-sm tracking-wider">FIGMA</span>
+                        <span class="headline text-sm tracking-wider">VERCEL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div
+            class="absolute top-1/4 right-0 w-96 h-96 bg-[var(--accent-orange)] rounded-full filter blur-[150px] opacity-10">
+        </div>
+        <div
+            class="absolute bottom-1/4 left-0 w-80 h-80 bg-[var(--accent-blue)] rounded-full filter blur-[120px] opacity-10">
+        </div>
+    </section>
+
+    <!-- Problem Grid Section -->
+    <section id="problems" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span
+                    class="reveal inline-block text-sm font-semibold text-[var(--accent-orange)] uppercase tracking-wider mb-4">The
+                    Problem</span>
+                <h2 class="reveal reveal-delay-1 headline text-3xl md:text-4xl lg:text-5xl mb-4">
+                    Sound Familiar?
+                </h2>
+                <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] max-w-2xl mx-auto text-lg">
+                    Traditional marketing agencies burn your budget while delivering mediocre results. Here's what's
+                    holding you back.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Problem 1 -->
+                <div class="reveal problem-card rounded-2xl p-8">
+                    <div class="problem-icon mb-6">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">Low Conversion Rates</h3>
+                    <p class="text-[var(--fg-secondary)]">
+                        Your traffic is growing, but leads aren't converting. You're leaving money on the table with
+                        every visitor that bounces.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+                        <span class="text-[var(--accent-orange)] font-semibold">Avg. client loss: $50K+/month</span>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="reveal reveal-delay-1 problem-card rounded-2xl p-8">
+                    <div class="problem-icon mb-6">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">Wasted Ad Spend</h3>
+                    <p class="text-[var(--fg-secondary)]">
+                        Throwing money at campaigns without clear ROI. Your ad budget is disappearing into a black hole
+                        of unoptimized targeting.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+                        <span class="text-[var(--accent-orange)] font-semibold">Wasted budget: 40-60% on average</span>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="reveal reveal-delay-2 problem-card rounded-2xl p-8">
+                    <div class="problem-icon mb-6">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">Stagnant Growth</h3>
+                    <p class="text-[var(--fg-secondary)]">
+                        Your competitors are scaling while you're stuck in neutral. Growth has plateaued and you don't
+                        know how to break through.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-[var(--border-subtle)]">
+                        <span class="text-[var(--accent-orange)] font-semibold">Growth gap: 3x behind leaders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Stats -->
+    <section id="stats" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-secondary)] to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="reveal text-center">
+                    <div class="text-5xl md:text-6xl font-bold stat-number mb-2">
+                        <span class="counter" data-target="98">0</span>%
+                    </div>
+                    <p class="text-[var(--fg-secondary)] font-medium">Client Retention</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="reveal reveal-delay-1 text-center">
+                    <div class="text-5xl md:text-6xl font-bold stat-number mb-2">
+                        $<span class="counter" data-target="500">0</span>M+
+                    </div>
+                    <p class="text-[var(--fg-secondary)] font-medium">Revenue Generated</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="reveal reveal-delay-2 text-center">
+                    <div class="text-5xl md:text-6xl font-bold stat-number mb-2">
+                        <span class="counter" data-target="347">0</span>%
+                    </div>
+                    <p class="text-[var(--fg-secondary)] font-medium">Avg. ROI Increase</p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="reveal reveal-delay-3 text-center">
+                    <div class="text-5xl md:text-6xl font-bold stat-number mb-2">
+                        <span class="counter" data-target="200">0</span>+
+                    </div>
+                    <p class="text-[var(--fg-secondary)] font-medium">Clients Scaled</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section id="process" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span
+                    class="reveal inline-block text-sm font-semibold text-[var(--accent-orange)] uppercase tracking-wider mb-4">Our
+                    Process</span>
+                <h2 class="reveal reveal-delay-1 headline text-3xl md:text-4xl lg:text-5xl mb-4">
+                    How We Work
+                </h2>
+                <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] max-w-2xl mx-auto text-lg">
+                    A proven framework that transforms chaos into predictable growth.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 relative">
+                <!-- Step 1 -->
+                <div class="timeline-step active text-center" data-step="1">
+                    <div class="step-circle mx-auto mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF851B" stroke-width="2">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-sm md:text-base mb-2">Strategy</h3>
+                    <p class="text-[var(--fg-muted)] text-sm hidden md:block">Deep dive into your data, market, and
+                        goals</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step text-center" data-step="2">
+                    <div class="step-circle mx-auto mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-sm md:text-base mb-2">Automation</h3>
+                    <p class="text-[var(--fg-muted)] text-sm hidden md:block">Build AI-powered systems that work 24/7
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step text-center" data-step="3">
+                    <div class="step-circle mx-auto mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ADFF2F" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-sm md:text-base mb-2">Execution</h3>
+                    <p class="text-[var(--fg-muted)] text-sm hidden md:block">Launch campaigns with precision targeting
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step text-center" data-step="4">
+                    <div class="step-circle mx-auto mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF851B" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-sm md:text-base mb-2">Optimization</h3>
+                    <p class="text-[var(--fg-muted)] text-sm hidden md:block">Continuous improvement for maximum ROI</p>
+                </div>
+            </div>
+
+            <!-- Timeline Detail Panel -->
+            <div class="reveal mt-12 glass rounded-2xl p-8" id="timelinePanel">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="headline text-xl mb-4" id="panelTitle">Strategy Phase</h4>
+                        <p class="text-[var(--fg-secondary)] mb-4" id="panelDesc">
+                            We start by analyzing your current marketing ecosystem, identifying gaps, and mapping out a
+                            data-driven roadmap. This includes competitor analysis, customer journey mapping, and KPI
+                            benchmarking.
+                        </p>
+                        <ul class="space-y-2" id="panelList">
+                            <li class="flex items-center gap-2 text-[var(--fg-secondary)]">
+                                <svg class="w-5 h-5 text-[var(--accent-orange)]" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                                </svg>
+                                Comprehensive audit of existing channels
+                            </li>
+                            <li class="flex items-center gap-2 text-[var(--fg-secondary)]">
+                                <svg class="w-5 h-5 text-[var(--accent-orange)]" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                                </svg>
+                                Customer persona development
+                            </li>
+                            <li class="flex items-center gap-2 text-[var(--fg-secondary)]">
+                                <svg class="w-5 h-5 text-[var(--accent-orange)]" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
+                                </svg>
+                                90-day growth roadmap
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="relative">
+                        <div
+                            class="aspect-video rounded-xl overflow-hidden bg-[var(--bg-card)] flex items-center justify-center">
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 rounded-full bg-[var(--accent-orange)] bg-opacity-20 flex items-center justify-center mx-auto mb-4">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF851B"
+                                        stroke-width="2">
+                                        <polygon points="5 3 19 12 5 21 5 3" />
+                                    </svg>
+                                </div>
+                                <p class="text-[var(--fg-muted)]">Watch Strategy Breakdown</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-secondary)] to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span
+                    class="reveal inline-block text-sm font-semibold text-[var(--accent-orange)] uppercase tracking-wider mb-4">What
+                    We Do</span>
+                <h2 class="reveal reveal-delay-1 headline text-3xl md:text-4xl lg:text-5xl mb-4">
+                    Core Services
+                </h2>
+                <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] max-w-2xl mx-auto text-lg">
+                    Technology-powered solutions engineered for measurable growth.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="reveal glass-card rounded-2xl p-8">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-[var(--accent-blue)] bg-opacity-20 flex items-center justify-center mb-6"
+                        style="color: var(--accent-blue);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 21H3V3" />
+                            <path d="M21 9l-6 6-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">Data Analytics</h3>
+                    <p class="text-[var(--fg-secondary)] mb-6">
+                        Transform raw data into actionable insights. Real-time dashboards, predictive modeling, and
+                        custom attribution frameworks.
+                    </p>
+                    <ul class="space-y-2 text-sm text-[var(--fg-muted)]">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-blue)] rounded-full"></span>
+                            Multi-touch attribution
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-blue)] rounded-full"></span>
+                            Predictive analytics
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-blue)] rounded-full"></span>
+                            Custom BI dashboards
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal reveal-delay-1 glass-card rounded-2xl p-8">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-[var(--accent-orange)] bg-opacity-20 flex items-center justify-center mb-6"
+                        style="color: var(--accent-orange);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">AI Automation</h3>
+                    <p class="text-[var(--fg-secondary)] mb-6">
+                        Eliminate manual work with intelligent automation. Lead scoring, dynamic content, and autonomous
+                        campaign optimization.
+                    </p>
+                    <ul class="space-y-2 text-sm text-[var(--fg-muted)]">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-orange)] rounded-full"></span>
+                            Smart bidding systems
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-orange)] rounded-full"></span>
+                            Automated lead nurturing
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-orange)] rounded-full"></span>
+                            Dynamic creative optimization
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal reveal-delay-2 glass-card rounded-2xl p-8">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-[var(--accent-lime)] bg-opacity-20 flex items-center justify-center mb-6"
+                        style="color: var(--accent-lime);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3 class="headline text-xl mb-3">Performance Marketing</h3>
+                    <p class="text-[var(--fg-secondary)] mb-6">
+                        Precision-targeted campaigns that maximize every dollar. Multi-channel orchestration with
+                        obsessive ROAS optimization.
+                    </p>
+                    <ul class="space-y-2 text-sm text-[var(--fg-muted)]">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-lime)] rounded-full"></span>
+                            Cross-channel attribution
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-lime)] rounded-full"></span>
+                            A/B testing framework
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-[var(--accent-lime)] rounded-full"></span>
+                            Conversion rate optimization
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span
+                    class="reveal inline-block text-sm font-semibold text-[var(--accent-orange)] uppercase tracking-wider mb-4">Success
+                    Stories</span>
+                <h2 class="reveal reveal-delay-1 headline text-3xl md:text-4xl lg:text-5xl mb-4">
+                    Client Results
+                </h2>
+                <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] max-w-2xl mx-auto text-lg">
+                    Real growth from real companies. No fluff, just measurable impact.
+                </p>
+            </div>
+
+            <!-- Carousel -->
+            <div class="reveal carousel-container relative">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-orange)] to-[var(--accent-blue)] flex items-center justify-center font-bold">
+                                    JC
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">James Chen</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">CEO, TechFlow Inc.</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "Nexus transformed our marketing from a cost center to a revenue engine. We saw 412% ROI
+                                in our first quarter. Their data-first approach is unlike anything we've experienced."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-orange)]">
+                                <span class="text-2xl font-bold">+412%</span>
+                                <span class="text-sm text-[var(--fg-muted)]">ROI in 90 days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-lime)] to-[var(--accent-blue)] flex items-center justify-center font-bold">
+                                    SM
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Sarah Mitchell</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">CMO, GrowthLabs</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "The AI automation alone saved us 40 hours per week. Our team now focuses on strategy
+                                while the systems handle execution. Game-changing partnership."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-lime)]">
+                                <span class="text-2xl font-bold">40hrs</span>
+                                <span class="text-sm text-[var(--fg-muted)]">saved weekly</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-blue)] to-[var(--accent-orange)] flex items-center justify-center font-bold">
+                                    MR
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Michael Rodriguez</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">Founder, ScaleStack</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "From $2M to $8M ARR in 18 months. Nexus didn't just improve our marketing—they rebuilt
+                                our entire growth infrastructure. Worth every penny."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-blue)]">
+                                <span class="text-2xl font-bold">4x</span>
+                                <span class="text-sm text-[var(--fg-muted)]">ARR growth</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-orange)] to-[var(--accent-lime)] flex items-center justify-center font-bold">
+                                    AK
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Amanda Kim</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">VP Marketing, DataDriven</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "Finally, an agency that speaks data fluently. Their attribution modeling revealed
+                                opportunities we never knew existed. Our CAC dropped by 62%."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-orange)]">
+                                <span class="text-2xl font-bold">-62%</span>
+                                <span class="text-sm text-[var(--fg-muted)]">CAC reduction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-lime)] to-[var(--accent-orange)] flex items-center justify-center font-bold">
+                                    DT
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">David Torres</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">CEO, CloudMetrics</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "The conversion optimization was insane. They identified friction points we'd missed for
+                                years. Our signup conversion jumped from 2.3% to 8.7%."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-lime)]">
+                                <span class="text-2xl font-bold">+278%</span>
+                                <span class="text-sm text-[var(--fg-muted)]">conversion lift</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="carousel-slide">
+                        <div class="glass-card rounded-2xl p-8 h-full">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent-blue)] to-[var(--accent-lime)] flex items-center justify-center font-bold">
+                                    LP
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Lisa Park</h4>
+                                    <p class="text-sm text-[var(--fg-muted)]">Growth Lead, Innovate.io</p>
+                                </div>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] mb-4">
+                                "We went from burning $50K/month on ineffective ads to a predictable acquisition
+                                machine. Nexus delivered results in weeks, not months."
+                            </p>
+                            <div class="flex items-center gap-2 text-[var(--accent-blue)]">
+                                <span class="text-2xl font-bold">$50K</span>
+                                <span class="text-sm text-[var(--fg-muted)]">monthly savings</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="flex justify-center gap-4 mt-8">
+                    <button id="prevBtn"
+                        class="w-12 h-12 rounded-full glass flex items-center justify-center hover:border-[var(--accent-orange)] transition-colors"
+                        aria-label="Previous testimonial">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <button id="nextBtn"
+                        class="w-12 h-12 rounded-full glass flex items-center justify-center hover:border-[var(--accent-orange)] transition-colors"
+                        aria-label="Next testimonial">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-secondary)] to-transparent"></div>
+
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span
+                    class="reveal inline-block text-sm font-semibold text-[var(--accent-orange)] uppercase tracking-wider mb-4">FAQ</span>
+                <h2 class="reveal reveal-delay-1 headline text-3xl md:text-4xl mb-4">
+                    Common Questions
+                </h2>
+                <p class="reveal reveal-delay-2 text-[var(--fg-secondary)]">
+                    Everything you need to know before we start working together.
+                </p>
+            </div>
+
+            <div class="reveal space-y-4" id="faqContainer">
+                <!-- FAQ items will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Footer CTA -->
+    <div class="sticky-footer glass py-4" id="stickyFooter">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <p class="text-sm text-[var(--fg-secondary)]">
+                    <span class="font-semibold text-[var(--fg-primary)]">5 slots available</span> this month for new
+                    clients
+                </p>
+            </div>
+            <button class="btn-glow px-6 py-2.5 rounded-lg text-sm whitespace-nowrap">
+                Book Free Consultation
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border-subtle)] py-12 pb-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+                            <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="url(#footerGrad)"
+                                stroke-width="2" fill="none" />
+                            <polygon points="18,8 26,13 26,23 18,28 10,23 10,13" fill="url(#footerGrad)" />
+                            <defs>
+                                <linearGradient id="footerGrad" x1="2" y1="2" x2="34" y2="34">
+                                    <stop stop-color="#00D4FF" />
+                                    <stop offset="1" stop-color="#FF851B" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="headline text-sm">Nexus Digital</span>
+                    </div>
+                    <p class="text-sm text-[var(--fg-muted)]">
+                        Data-driven growth for forward-thinking companies.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="headline text-xs mb-4 text-[var(--fg-muted)]">Services</h5>
+                    <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Data Analytics</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">AI Automation</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Performance
+                                Marketing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="headline text-xs mb-4 text-[var(--fg-muted)]">Company</h5>
+                    <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="headline text-xs mb-4 text-[var(--fg-muted)]">Legal</h5>
+                    <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Terms</a></li>
+                        <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-[var(--border-subtle)] text-center text-sm text-[var(--fg-muted)]">
+                2024 Nexus Digital. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize all variables first
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const faqData = [
+            {
+                question: "How quickly can we see results?",
+                answer: "Most clients see measurable improvements within 30 days. Our onboarding takes 1-2 weeks, after which we launch initial campaigns. Full optimization typically occurs within 60-90 days."
+            },
+            {
+                question: "Do you work with our existing tech stack?",
+                answer: "Absolutely. We integrate with 200+ platforms including Salesforce, HubSpot, Marketo, and all major ad platforms. Our team handles implementation with zero disruption to operations."
+            },
+            {
+                question: "What's the minimum investment?",
+                answer: "Engagements start at $5,000/month for growing SMEs. Enterprise solutions scale based on scope. We offer flexible contracts with 30-day terms after the initial 90-day optimization period."
+            },
+            {
+                question: "How do you handle data security?",
+                answer: "We're SOC 2 Type II certified and GDPR compliant. All data is encrypted at rest and in transit using AES-256. Quarterly audits and strict access controls are standard."
+            },
+            {
+                question: "Do you offer white-label solutions?",
+                answer: "Yes, for agencies seeking to expand offerings. Includes branded dashboards, dedicated support, and volume pricing. Contact our partnerships team for details."
+            }
+        ];
+
+        const timelineData = [
+            {
+                title: "Strategy Phase",
+                desc: "We start by analyzing your current marketing ecosystem, identifying gaps, and mapping out a data-driven roadmap. This includes competitor analysis, customer journey mapping, and KPI benchmarking.",
+                list: ["Comprehensive audit of existing channels", "Customer persona development", "90-day growth roadmap"]
+            },
+            {
+                title: "Automation Phase",
+                desc: "We build intelligent systems that work 24/7. From lead scoring to dynamic content, our AI-powered automation eliminates manual work and scales your efforts exponentially.",
+                list: ["CRM and funnel automation setup", "AI lead scoring implementation", "Dynamic content systems"]
+            },
+            {
+                title: "Execution Phase",
+                desc: "With strategy and automation in place, we launch precision-targeted campaigns across all channels. Every campaign is backed by data and optimized for maximum impact.",
+                list: ["Multi-channel campaign launch", "A/B testing framework deployment", "Real-time monitoring setup"]
+            },
+            {
+                title: "Optimization Phase",
+                desc: "Growth never stops. We continuously analyze, test, and refine. Our iterative approach ensures your marketing gets smarter and more efficient over time.",
+                list: ["Weekly performance reviews", "Continuous A/B testing", "Scaling successful channels"]
+            }
+        ];
+
+        let currentSlide = 0;
+        let carouselInterval = null;
+
+        // DOM Elements
+        const carouselTrack = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const faqContainer = document.getElementById('faqContainer');
+        const stickyFooter = document.getElementById('stickyFooter');
+        const timelineSteps = document.querySelectorAll('.timeline-step');
+        const panelTitle = document.getElementById('panelTitle');
+        const panelDesc = document.getElementById('panelDesc');
+        const panelList = document.getElementById('panelList');
+
+        // Render FAQ
+        function renderFAQ() {
+            faqContainer.innerHTML = faqData.map((item, index) => `
+        <div class="faq-item" data-index="${index}">
+          <button class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left" aria-expanded="false">
+            <span class="font-semibold pr-4">${item.question}</span>
+            <span class="faq-icon w-6 h-6 flex items-center justify-center text-[var(--accent-orange)] flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-[var(--fg-secondary)]">${item.answer}</p>
+          </div>
+        </div>
+      `).join('');
+
+            // Add click handlers
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.parentElement;
+                    const isActive = item.classList.contains('active');
+
+                    document.querySelectorAll('.faq-item').forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        }
+
+        // Carousel Functions
+        function getSlideWidth() {
+            const width = window.innerWidth;
+            if (width >= 1024) return 33.333;
+            if (width >= 768) return 50;
+            return 100;
+        }
+
+        function updateCarousel() {
+            const slideWidth = getSlideWidth();
+            const maxSlide = Math.ceil(6 - (100 / slideWidth));
+            currentSlide = Math.min(currentSlide, maxSlide);
+            carouselTrack.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+        }
+
+        function nextSlide() {
+            const slideWidth = getSlideWidth();
+            const maxSlide = Math.ceil(6 - (100 / slideWidth));
+            currentSlide = currentSlide >= maxSlide ? 0 : currentSlide + 1;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            const slideWidth = getSlideWidth();
+            const maxSlide = Math.ceil(6 - (100 / slideWidth));
+            currentSlide = currentSlide <= 0 ? maxSlide : currentSlide - 1;
+            updateCarousel();
+        }
+
+        // Counter Animation
+        function animateCounter(el) {
+            if (prefersReducedMotion) {
+                el.textContent = el.dataset.target;
+                return;
+            }
+
+            const target = parseInt(el.dataset.target);
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(easeOut * target);
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // Update Timeline Panel
+        function updateTimelinePanel(step) {
+            const data = timelineData[step - 1];
+            panelTitle.textContent = data.title;
+            panelDesc.textContent = data.desc;
+            panelList.innerHTML = data.list.map(item => `
+        <li class="flex items-center gap-2 text-[var(--fg-secondary)]">
+          <svg class="w-5 h-5 text-[var(--accent-orange)]" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+          </svg>
+          ${item}
+        </li>
+      `).join('');
+        }
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        if (!counter.dataset.animated) {
+                            counter.dataset.animated = 'true';
+                            animateCounter(counter);
+                        }
+                    });
+
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        // Sticky Footer Observer
+        const footerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    stickyFooter.classList.add('visible');
+                } else if (entry.boundingClientRect.top > 0) {
+                    stickyFooter.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Mouse Movement for Circuit Background
+        function handleMouseMove(e) {
+            if (prefersReducedMotion) return;
+
+            const circuitBg = document.getElementById('circuitBg');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            circuitBg.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Initialize
+        function init() {
+            // Render FAQ
+            renderFAQ();
+
+            // Observe reveal elements
+            document.querySelectorAll('.reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // Carousel setup
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            if (!prefersReducedMotion) {
+                carouselInterval = setInterval(nextSlide, 5000);
+            }
+
+            // Timeline interaction
+            timelineSteps.forEach(step => {
+                step.addEventListener('click', () => {
+                    timelineSteps.forEach(s => s.classList.remove('active'));
+                    step.classList.add('active');
+                    updateTimelinePanel(parseInt(step.dataset.step));
+                });
+            });
+
+            // Sticky footer
+            const heroSection = document.querySelector('section');
+            footerObserver.observe(heroSection);
+
+            // Mouse movement
+            document.addEventListener('mousemove', handleMouseMove);
+
+            // Resize handler
+            window.addEventListener('resize', updateCarousel);
+        }
+
+        // Run initialization
+        init();
+    </script>
+</body>
+
+</html>
